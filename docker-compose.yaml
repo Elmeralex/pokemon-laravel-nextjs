@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./docker
+    container_name: pokemon-list
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/var/www/html
+
+  frontend:
+    image: node:24
+    container_name: pokemon-frontend
+    working_dir: /app
+    command: npm run dev
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    volumes:
+      - ./frontend:/app
+    depends_on:
+      - backend
